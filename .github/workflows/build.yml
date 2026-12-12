@@ -45,8 +45,16 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Cài Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Chấp nhận license Android SDK (SDK đã có sẵn trên runner)
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          SDKM=$(ls -d "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -n1)
+          echo "SDK_ROOT=$SDK_ROOT"
+          echo "sdkmanager=$SDKM"
+          if [ -n "$SDKM" ]; then
+            yes | "$SDKM" --licenses > /dev/null || true
+            "$SDKM" "platforms;android-34" "build-tools;34.0.0" || true
+          fi
 
       - name: Cài Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
