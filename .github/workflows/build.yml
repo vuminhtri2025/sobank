@@ -1,0 +1,80 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # ===== Keystore ký app (giữ nguyên để cập nhật app đè lên bản cũ) =====
+  KEYSTORE_PASSWORD: sobank123456
+  KEY_ALIAS: sobank
+  KEY_PASSWORD: sobank123456
+  KEYSTORE_BASE64: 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
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Giải nén source (file .zip ở thư mục gốc repo)
+        run: |
+          ZIP=$(ls -1 *.zip 2>/dev/null | head -n1 || true)
+          if [ -z "$ZIP" ]; then echo "::error::Không tìm thấy file .zip ở thư mục gốc repo"; exit 1; fi
+          echo "Giải nén: $ZIP"
+          rm -rf build_src && mkdir build_src
+          unzip -q -o "$ZIP" -d build_src
+          SETTINGS=$(find build_src -maxdepth 3 \( -name settings.gradle.kts -o -name settings.gradle \) | head -n1)
+          if [ -z "$SETTINGS" ]; then echo "::error::Không thấy settings.gradle(.kts) trong file zip"; exit 1; fi
+          echo "PROJECT_DIR=$(dirname "$SETTINGS")" >> "$GITHUB_ENV"
+
+      - name: Khôi phục keystore
+        run: |
+          mkdir -p "$PROJECT_DIR/keystore"
+          echo "$KEYSTORE_BASE64" | base64 -d > "$PROJECT_DIR/keystore/release.jks"
+          keytool -list -keystore "$PROJECT_DIR/keystore/release.jks" -storepass "$KEYSTORE_PASSWORD" | tail -n 2
+
+      - name: Cài JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Cài Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Cài Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: Build APK release
+        working-directory: ${{ env.PROJECT_DIR }}
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Đổi tên APK
+        run: |
+          APK=$(find "$PROJECT_DIR" -path "*outputs/apk/release/*.apk" | head -n1)
+          mkdir -p dist
+          cp "$APK" "dist/SoBank-v${{ github.run_number }}.apk"
+          ls -lh dist
+
+      - name: Upload APK (tab Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SoBank-apk
+          path: dist/*.apk
+
+      - name: Tạo Release để tải APK về điện thoại
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          name: Sổ Bank v1.${{ github.run_number }}
+          files: dist/*.apk
